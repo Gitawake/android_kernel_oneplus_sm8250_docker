@@ -32,6 +32,16 @@ SELinux, root, ramdisk, or routing setup. The existing configuration verifier
 requires both new options to survive Kconfig resolution. This is a build candidate
 until temporary boot and Android/Docker/Droidspaces validation pass on the phone.
 
+Validated on 2026-11-03: Actions run [41591719237](https://github.com/Gitawake/android_kernel_oneplus_sm8250_docker/actions/runs/41591719237)
+passed. The resulting boot image was checksum-verified, temporarily booted,
+then flashed to the verified active `boot_b` slot. Android, Wi-Fi, KSU root,
+SELinux Enforcing, all Droidspaces probes, and real Docker containers passed.
+Droidspaces with Docker and a containerized sing-box recovered after a full
+phone reboot and a 15-second Wi-Fi off/on test; Uptime Kuma returned HTTP 200
+and all four existing monitors recovered. Longer operation and the actual
+router's scheduled restart still need observation. Boot image SHA-256:
+`7fbc11fcc58e3888f38025498cf725c70d2979e0c252e82c70308440b82bafaf`.
+
 ## Validation and rollback
 
 Current Magisk boot and original LOS boot are backed up locally. The build candidate uses original LOS ramdisk with built-in KSU-N. Before any permanent flash, verify bootloader unlock/current slot, temporarily boot the candidate and test Android, Wi-Fi, root, SELinux Enforcing, logs and Docker. Do not assume a slot from another device or build. No phone partitions are modified by this build workflow.
