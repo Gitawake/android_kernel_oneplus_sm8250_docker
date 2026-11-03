@@ -20,6 +20,18 @@ Android stays as the host. Debian runs in a real root chroot. This device curren
 
 Prefer a separate ext4 image for the Debian root/data on Android's F2FS /data. Bind /dev, mount proc/sysfs/devpts, verify mount propagation and overlay2, then test container creation, bridge networking, DNS, outbound traffic, published ports and Compose. Existing Android tethering and sing-box firewall rules must be preserved. Passing the kernel configuration check alone is not end-to-end Docker validation.
 
+## Droidspaces compatibility candidate (2026-11-03)
+
+Enable built-in `CONFIG_DEVTMPFS` and `CONFIG_MACVLAN`, the two missing features
+reported by the official Droidspaces v7.1.0 runtime probe on the deployed kernel.
+The probe already passes its mandatory requirements; devtmpfs enables hardware
+access without the tmpfs fallback, while macvlan enables the optional wired-LAN
+network mode. Macvlan is not a fix for Wi-Fi reconnection or Android port forwarding.
+Do not enable automatic devtmpfs mounting or change Android's existing cgroup,
+SELinux, root, ramdisk, or routing setup. The existing configuration verifier
+requires both new options to survive Kconfig resolution. This is a build candidate
+until temporary boot and Android/Docker/Droidspaces validation pass on the phone.
+
 ## Validation and rollback
 
 Current Magisk boot and original LOS boot are backed up locally. The build candidate uses original LOS ramdisk with built-in KSU-N. Before any permanent flash, verify bootloader unlock/current slot, temporarily boot the candidate and test Android, Wi-Fi, root, SELinux Enforcing, logs and Docker. Do not assume a slot from another device or build. No phone partitions are modified by this build workflow.
